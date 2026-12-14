@@ -1,0 +1,35 @@
+# Shared by every daily React project
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+.vite/
+.vite-temp/
+.cache/
+*.tsbuildinfo
+.eslintcache
+
+# Local settings and credentials
+.env
+.env.*
+*.local
+!.env.example
+!.env.*.example
+!.env.sample
+
+# Logs and test reports
+*.log
+logs/
+playwright-report/
+test-results/
+
+# Editor and operating system files
+.idea/
+**/.vscode/*
+!**/.vscode/extensions.json
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
