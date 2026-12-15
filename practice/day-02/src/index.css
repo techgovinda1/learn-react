@@ -1,0 +1,10 @@
+body { margin: 0; background: #f6f3eb; color: #163d37; font: 1rem/1.6 system-ui, sans-serif; }
+main { width: min(90%, 680px); margin: 9vh auto; }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.1; margin: .25em 0 .5em; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.8rem); }
+h2 { font-size: 2rem; }
+article { padding: 1.6rem 0; border-top: 1px solid #b6c6ba; }
+small, span { font: bold .75rem system-ui; letter-spacing: .12em; text-transform: uppercase; }
+small { color: #945025; }
+span { background: #d8e8d8; padding: .3rem .6rem; border-radius: 1rem; vertical-align: middle; }
+p { color: #424d48; max-width: 56ch; margin: 0; }
