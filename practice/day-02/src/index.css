@@ -21,3 +21,60 @@ article div small {
     display: block;
     margin-bottom: 5px;
 }
+.premium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.standard {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* summary card */
+.summary-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.summary-card p {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.site-header {
+  background: #163d37;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.site-header small {
+  color: #fbbf24;
+}
+
+.site-header p {
+  color: white;
+  margin: 0 auto;
+}
+
+.site-footer {
+  background: #163d37;
+  text-align: center;
+  padding: 24px;
+}
+
+.site-footer p,
+.site-footer small {
+  color: white;
+  margin: 0 auto;
+}

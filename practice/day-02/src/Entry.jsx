@@ -1,6 +1,18 @@
 import React from "react"
 
-export default function Entry({ place, nights, featured, note, country, image, alt, pricePerNight }) {
+// export default function Entry({ place, nights, featured, note, country, image, alt, pricePerNight }) {
+export default function Entry({ trip }) {
+    const {
+         place,
+         nights,
+         featured,
+         note,
+         country,
+         image,
+         alt,
+         pricePerNight 
+    } = trip
+
     const totalCost = nights * pricePerNight
 
   return (
@@ -16,6 +28,7 @@ export default function Entry({ place, nights, featured, note, country, image, a
             <small>Price per night: {pricePerNight}</small>
 
             {pricePerNight > 100 ? "Premium" : "Standard"}
+            <span className={ pricePerNight > 100 ? "premium" : "standard" }>{ pricePerNight > 100 ? "Premium" : "Standard" }</span>
             <p>Total Cost: ${totalCost}</p>
             <h2>{place} {featured && <span>Featured</span>}</h2>
             <p>{note}</p>
