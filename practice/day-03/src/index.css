@@ -20,7 +20,12 @@ progress { width: 100%; accent-color: #137657; }
 ul { padding: 0; list-style: none; }
 li { border-bottom: 1px solid #dce5de; }
 label { display: flex; gap: .8rem; align-items: center; padding: 1rem 0; cursor: pointer; }
-input { width: 20px; height: 20px; accent-color: #137657; }
+input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; accent-color: #137657; }
+input[type="text"] { width: 100%; box-sizing: border-box; margin-bottom: .5rem; padding: .65rem; font: inherit; border: 1px solid #8ea59d; border-radius: 8px; }
+li { display: flex; align-items: center; gap: .6rem; }
+li label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+button.delete { color: #922b21; background: #fff0ee; }
+button:disabled { opacity: .55; cursor: not-allowed; }
 input:checked + span { text-decoration: line-through; color: #63726e; }
 button { background: #175944; color: white; padding: .65rem 1rem; border: 0; border-radius: 8px; font: inherit; cursor: pointer; }
 
