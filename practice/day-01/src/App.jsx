@@ -15,6 +15,14 @@ export default function App() {
     profile => profile.experience > 3
   )
 
+  //5 years of experience
+  const experienedFiveYear = profiles.filter( profile => profile.experience >= 5);
+
+  //first profile > 6 years experience
+  const seletedMoreSixY = profiles.find(
+    profile => profile.experience > 6;
+  );
+
   // find stops at the first match. It returns undefined if everyone is available.
   const firstBusy = profiles.find(profile => !profile.isAvailable)
 
@@ -41,6 +49,8 @@ export default function App() {
         <div>First busy profile: {firstBusy?.name ?? "None"}</div>
         <div>Combined experience (years): {totalYears}</div>
         <div>Average experience (years): {averageYears}</div>
+        <div>5 year experience (years): {experienedFiveYear}</div>
+        <div>6 + year experience (years): {seletedMoreSixY}</div>
 
         <h2>More than 3 years of experience ({experiencedProfiles.length})</h2>
         <ul>
