@@ -23,3 +23,8 @@ label { display: flex; gap: .8rem; align-items: center; padding: 1rem 0; cursor:
 input { width: 20px; height: 20px; accent-color: #137657; }
 input:checked + span { text-decoration: line-through; color: #63726e; }
 button { background: #175944; color: white; padding: .65rem 1rem; border: 0; border-radius: 8px; font: inherit; cursor: pointer; }
+
+.button-button button{
+  margin-right: 5px;
+  margin-bottom: 5px;
+}

@@ -6,14 +6,6 @@ const initialTasks = [
   { id: 3, title: "Test the mobile menu", done: false }
 ]
 
-function markAllComplete() {
-  setTasks(previous =>
-    previous.map(task => ({
-      ...task,
-      done: true
-    }))
-  )
-}
 
 export default function App() {
   const [tasks, setTasks] = useState(initialTasks)
@@ -26,6 +18,30 @@ export default function App() {
       task.id === id ? { ...task, done: !task.done } : task
     ))
   }
+  function toggleAllTasks() {
+    setTasks(previous => previous.map(task => ({
+      ...task,
+      done: !task.done
+    })))
+  }
+  
+function markAllComplete() {
+  setTasks(previous =>
+    previous.map(task => ({
+      ...task,
+      done: true
+    }))
+  )
+}
+
+function markAllInComplete() {
+  setTasks(previous =>
+    previous.map(task => ({
+      ...task,
+      done: false
+    }))
+  )
+}
 
   return (
     <main>
@@ -48,8 +64,12 @@ export default function App() {
       {completed === tasks.length && (
         <p>Congratulations! All tasks completed.</p>
       )}
-      <button onClick={() => setTasks(initialTasks)}>Reset Tasks</button>
-      <button onClick={markAllComplete}>Mark All Complete</button>
+      <div className="button-button">
+        {/* <button onClick={() => setTasks(initialTasks)}>Reset Tasks</button> */}
+        <button onClick={toggleAllTasks}>Toggle All</button>
+        <button onClick={markAllComplete} disabled={completed=== tasks.length}>Mark All Complete</button>
+        <button onClick={markAllInComplete}>Mark All Incomplete</button>
+      </div>
       <p role="status">{remaining} of {tasks.length} Remaining</p>
 
     </main>
