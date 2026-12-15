@@ -23,11 +23,9 @@ export default function App() {
     <>
     <Header
       title="Travel Journal"
-      subtitle="Nepal.Day 2"
+      subtitle="Nepal . Day 2 ."
     />
     <main>
-      <small>Nepal · Day 02</small>
-      <h1>Travel journal</h1>
       <div className="summary-container">
         <SummaryCard
           title="Total Destinations"

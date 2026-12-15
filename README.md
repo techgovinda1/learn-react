@@ -9,8 +9,8 @@ A seven-day React study plan with JavaScript examples, quick references and stan
 | Day | Lesson | Practice | Progress |
 | --- | --- | --- | --- |
 | 1 | [JSX and components](lessons/day-01-react-fundamentals.md) | [ReactFacts and team profiles](practice/day-01/) | Completed |
-| 2 | [Props and dynamic data](lessons/day-02-data-driven-react.md) | [Travel Journal](practice/day-02/) | In progress |
-| 3 | [State and events](lessons/day-03-state-management.md) | Task Manager | Lesson ready |
+| 2 | [Props and dynamic data](lessons/day-02-data-driven-react.md) | [Travel Journal](practice/day-02/) | Completed |
+| 3 | [State and events](lessons/day-03-state-management.md) | [Task Manager](practice/day-03/) | In progress |
 | 4 | [Forms and shared state](lessons/day-04-forms-and-communication.md) | Recipe suggestions | Lesson ready |
 | 5 | [Effects, APIs and refs](lessons/day-05-effects-and-api.md) | Meme Generator | Lesson ready |
 | 6 | [Derived state and game logic](lessons/day-06-tenzies.md) | Three Pairs | Lesson ready |
@@ -46,6 +46,10 @@ Follow a profile from [data.js](practice/day-01/src/data.js) through [App.jsx](p
 ### Day 2 · Travel Journal
 
 Add Pokhara, Mustang and Chitwan to [trips.js](practice/day-02/src/trips.js). Give every trip a unique ID and a country. In [App.jsx](practice/day-02/src/App.jsx), display the country in each entry and calculate the destination count, featured count and total nights.
+
+### Day 3 · Task Manager
+
+Run the setup commands above using `practice/day-03`. In [App.jsx](practice/day-03/src/App.jsx), trace a checkbox change through toggleTask. Add a remaining count and a button that restores the original three tasks with only the booking form checked.
 
 ## Reference material
 
