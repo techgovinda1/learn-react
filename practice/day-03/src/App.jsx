@@ -2,6 +2,7 @@ import React, { useState } from "react"
 import { initialTasks } from "./data"
 import TaskSummary from "./components/TaskSummary"
 import TaskForm from "./components/TaskForm"
+import TaskActions from "./components/TaskActions"
 
 
 export default function App() {
@@ -221,15 +222,16 @@ function deleteTask(id) {
           </li>
         ))}
       </ul>
-
-      <div className="button-button">
-        {/* <button onClick={() => setTasks(initialTasks)}>Reset Tasks</button> */}
-        <button onClick={toggleAllTasks} disabled={!tasks.length}>Toggle All</button>
-        <button onClick={markAllComplete} disabled={completed=== tasks.length}>Mark All Complete</button>
-        <button onClick={markAllIncomplete} disabled={!completed}>Mark All Incomplete</button>
-        <button onClick={clearCompleted} disabled={!completed}>Clear Completed</button>
-        <button className="delete" onClick={() => setTasks([])} disabled={!tasks.length}>Delete All</button>
-      </div>
+        <TaskActions
+          onToggleAll={toggleAllTasks}
+          onCompleteAll={markAllComplete}
+          onIncompleteAll={markAllIncomplete}
+          onClearCompleted={clearCompleted}
+          onDeleteAll={() => setTasks([])}
+          total={tasks.length}
+          completed={completed}
+        />
+     
 
     </main>
   )
