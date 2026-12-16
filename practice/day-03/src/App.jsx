@@ -4,7 +4,7 @@ import TaskSummary from "./components/TaskSummary"
 import TaskForm from "./components/TaskForm"
 import TaskActions from "./components/TaskActions"
 import TaskFilter from "./components/TaskFilter"
-
+import TaskList from "./components/TaskList"
 
 export default function App() {
   const [tasks, setTasks] = useState(initialTasks)
@@ -129,6 +129,7 @@ function deleteTask(id) {
         completed={completed}
         remaining={remaining}
       />
+
       <TaskFilter
         search={search}
         onSearch={setSearch}
@@ -137,72 +138,30 @@ function deleteTask(id) {
         total={tasks.length}
         filteredCount={filteredTasks.length}
       />
-      {tasks.length > 0 && filteredTasks.length === 0 && (
-        <p>No matching tasks found.</p>
-      )}
 
+      <TaskList
+        tasks={filteredTasks}
+        total={tasks.length}
+        editingId={editingId}
+        editTitle={editTitle}
+        onEditTitle={setEditTitle}
+        onToggle={toggleTask}
+        onEdit={startEditing}
+        onSave={saveTask}
+        onCancel={cancelEditing}
+        onDelete={deleteTask}
+        onEditKeyDown={handleEditKeyDown}
+      />
       
-
-      <ul>
-        {filteredTasks.map(task => (
-          <li key={task.id}>
-
-            {editingId === task.id ? (
-              <>
-                <input
-                  type="text"
-                  value={editTitle}
-                  onChange={e => setEditTitle(e.target.value)}
-                  onKeyDown={handleEditKeyDown}
-                  autoFocus
-                />
-
-                <button onClick={saveTask} disabled={!editTitle.trim()}>
-                  Save
-                </button>
-
-                <button onClick={cancelEditing}>
-                  Cancel
-                </button>
-              </>
-            ) : (
-              <>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={task.done}
-                    onChange={() => toggleTask(task.id)}
-                  />
-
-                  <span>{task.title}</span>
-                </label>
-
-                <button onClick={() => startEditing(task)}>
-                  Edit
-                </button>
-
-                <button
-                  className="delete"
-                  onClick={() => deleteTask(task.id)}
-                >
-                  Delete
-                </button>
-              </>
-            )}
-
-          </li>
-        ))}
-      </ul>
-        <TaskActions
-          onToggleAll={toggleAllTasks}
-          onCompleteAll={markAllComplete}
-          onIncompleteAll={markAllIncomplete}
-          onClearCompleted={clearCompleted}
-          onDeleteAll={() => setTasks([])}
-          total={tasks.length}
-          completed={completed}
-        />
-     
+      <TaskActions
+        onToggleAll={toggleAllTasks}
+        onCompleteAll={markAllComplete}
+        onIncompleteAll={markAllIncomplete}
+        onClearCompleted={clearCompleted}
+        onDeleteAll={() => setTasks([])}
+        total={tasks.length}
+        completed={completed}
+      />
 
     </main>
   )
