@@ -10,6 +10,8 @@ const initialTasks = [
 export default function App() {
   const [tasks, setTasks] = useState(initialTasks)
   const [newTask, setNewTask] = useState("")
+  const [filter, setFilter] = useState("all")
+
   const completed = tasks.filter(task => task.done).length
   const remaining = tasks.length - completed
 
@@ -72,6 +74,13 @@ function deleteTask(id) {
     }
   }
 
+  const filteredTasks = tasks.filter(task => {
+    if (filter === "completed") return task.done
+    if (filter === "pending") return !task.done
+
+    return true
+  })
+
   return (
     <main>
       <small>Day 03 · React state</small>
@@ -94,8 +103,21 @@ function deleteTask(id) {
       {tasks.length > 0 && (
         <progress aria-label="Completed tasks" value={completed} max={tasks.length} />
       )}
+      <div className="filters">
+        <button onClick={() => setFilter("all")}>
+          All
+        </button>
+
+        <button onClick={() => setFilter("completed")}>
+          Completed
+        </button>
+
+        <button onClick={() => setFilter("pending")}>
+          Pending
+        </button>
+      </div>
       <ul>
-        {tasks.map(task => (
+        {filteredTasks.map(task => (
           <li key={task.id}>
             <label>
               <input type="checkbox" checked={task.done}
