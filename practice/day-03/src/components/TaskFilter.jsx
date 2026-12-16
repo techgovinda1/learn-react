@@ -8,6 +8,9 @@ export default function TaskFilter({
     total,
     filteredCount
 }) {
+
+    const filters = ["all", "completed", "pending"]
+
     return (
         <div className="task-filter">
             <input
@@ -24,20 +27,16 @@ export default function TaskFilter({
             </button>
         <div className="filters">
             
-            <button
-                className={filter === "all" ? "active" : ""}
-                onClick={() => onFilter("all")}
-            >
-                All
-            </button>
-
-            <button className={ filter === "completed" ? "active":"" } onClick={() => onFilter("completed")}>
-            Completed
-            </button>
-
-            <button className={ filter === "pending" ? "active":"" } onClick={() => onFilter("pending")}>
-            Pending
-            </button>
+            {filters.map((item) => (
+                <button
+                    className={filter == item ? "active":""}
+                    key={item}
+                    onClick={()=> onFilter(item)}
+                >
+                    {item.charAt(0).toUpperCase()+item.slice(1)}
+                </button>
+                )
+            )}
             
         </div>
         
