@@ -1,6 +1,6 @@
 import React from "react"
 
-export default function TaskAction({
+export default function TaskActions({
     onToggleAll,
     onCompleteAll,
     onIncompleteAll,

@@ -91,12 +91,6 @@ function deleteTask(id) {
     setTasks(previous => previous.filter(task => !task.done))
   }
 
-  function handleKeyDown(event) {
-    if (event.key === "Enter" && !event.repeat && !event.nativeEvent.isComposing) {
-      addTask()
-    }
-  }
-
   function handleEditKeyDown(event) {
     if (event.repeat || event.nativeEvent.isComposing) return
 
@@ -155,11 +149,11 @@ function deleteTask(id) {
         All
       </button>
 
-        <button onClick={() => setFilter("completed")}>
+        <button className={ filter=== "completed" ? "active":"" } onClick={() => setFilter("completed")}>
           Completed
         </button>
 
-        <button onClick={() => setFilter("pending")}>
+        <button className={ filter== "pending" ? "active":"" } onClick={() => setFilter("pending")}>
           Pending
         </button>
       </div>

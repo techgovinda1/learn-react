@@ -33,3 +33,14 @@ button { background: #175944; color: white; padding: .65rem 1rem; border: 0; bor
   margin-right: 5px;
   margin-bottom: 5px;
 }
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.filters .active {
+  background: #d97706;
+  color: white;
+}
