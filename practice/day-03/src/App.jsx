@@ -1,15 +1,11 @@
 import React, { useState } from "react"
-
-const initialTasks = [
-  { id: 1, title: "Review the homepage", done: false },
-  { id: 2, title: "Check the booking form", done: true },
-  { id: 3, title: "Test the mobile menu", done: false }
-]
+import { initialTasks } from "./data"
+import TaskSummary from "./components/TaskSummary"
+import TaskForm from "./components/TaskForm"
 
 
 export default function App() {
   const [tasks, setTasks] = useState(initialTasks)
-  const [newTask, setNewTask] = useState("")
   const [filter, setFilter] = useState("all")
   const [search, setSearch] = useState("")
   const [editingId, setEditingId] = useState(null)
@@ -73,19 +69,17 @@ function markAllIncomplete() {
     }))
   )
 }
-function addTask() {
-  if (!newTask.trim()) return
 
+function addTask(title) {
   const task = {
     id: crypto.randomUUID(),
-    title: newTask.trim(),
+    title: title,
     done: false
   }
 
   setTasks(previous => [...previous, task])
-
-  setNewTask("")
 }
+
 function deleteTask(id) {
   setTasks(previous =>
     previous.filter(task => task.id !== id)
@@ -131,18 +125,8 @@ function deleteTask(id) {
     <main>
       <small>Day 03 · React state</small>
       <h1>Task manager</h1>
-      <input
-        type="text"
-        aria-label="New task"
-        onKeyDown={handleKeyDown}
-        placeholder="Enter a new task"
-        value={newTask}
-        onChange={e => setNewTask(e.target.value)}
-      />
 
-      <button onClick={addTask} disabled={!newTask.trim()}>
-        Add Task
-      </button>
+      <TaskForm onAdd={addTask} />
 
       <input
         type="text"
@@ -156,12 +140,12 @@ function deleteTask(id) {
       >
         Clear Search
       </button>
-      <p role="status">
-        {tasks.length === 0 ? "No tasks available" : `${completed} of ${tasks.length} completed`}
-      </p>
-      {tasks.length > 0 && (
-        <progress aria-label="Completed tasks" value={completed} max={tasks.length} />
-      )}
+    
+      <TaskSummary
+        total={tasks.length}
+        completed={completed}
+        remaining={remaining}
+      />
       <div className="filters">
       <button
         className={filter === "all" ? "active" : ""}
@@ -237,9 +221,7 @@ function deleteTask(id) {
           </li>
         ))}
       </ul>
-      {tasks.length > 0 && completed === tasks.length && (
-        <p>Congratulations! All tasks completed.</p>
-      )}
+
       <div className="button-button">
         {/* <button onClick={() => setTasks(initialTasks)}>Reset Tasks</button> */}
         <button onClick={toggleAllTasks} disabled={!tasks.length}>Toggle All</button>
@@ -248,7 +230,6 @@ function deleteTask(id) {
         <button onClick={clearCompleted} disabled={!completed}>Clear Completed</button>
         <button className="delete" onClick={() => setTasks([])} disabled={!tasks.length}>Delete All</button>
       </div>
-      {tasks.length > 0 && <p role="status">{remaining} of {tasks.length} Remaining</p>}
 
     </main>
   )
