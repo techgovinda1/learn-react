@@ -3,6 +3,7 @@ import { initialTasks } from "./data"
 import TaskSummary from "./components/TaskSummary"
 import TaskForm from "./components/TaskForm"
 import TaskActions from "./components/TaskActions"
+import TaskFilter from "./components/TaskFilter"
 
 
 export default function App() {
@@ -122,44 +123,20 @@ function deleteTask(id) {
       <h1>Task manager</h1>
 
       <TaskForm onAdd={addTask} />
-
-      <input
-        type="text"
-        placeholder="Search tasks..."
-        value={search}
-        onChange={e => setSearch(e.target.value)}
-      />
-      <button
-        onClick={() => setSearch("")}
-        disabled={!search}
-      >
-        Clear Search
-      </button>
     
       <TaskSummary
         total={tasks.length}
         completed={completed}
         remaining={remaining}
       />
-      <div className="filters">
-      <button
-        className={filter === "all" ? "active" : ""}
-        onClick={() => setFilter("all")}
-      >
-        All
-      </button>
-
-        <button className={ filter=== "completed" ? "active":"" } onClick={() => setFilter("completed")}>
-          Completed
-        </button>
-
-        <button className={ filter== "pending" ? "active":"" } onClick={() => setFilter("pending")}>
-          Pending
-        </button>
-      </div>
-      <p>
-        Showing {filteredTasks.length} of {tasks.length} tasks
-      </p>
+      <TaskFilter
+        search={search}
+        onSearch={setSearch}
+        filter={filter}
+        onFilter={setFilter}
+        total={tasks.length}
+        filteredCount={filteredTasks.length}
+      />
       {tasks.length > 0 && filteredTasks.length === 0 && (
         <p>No matching tasks found.</p>
       )}
