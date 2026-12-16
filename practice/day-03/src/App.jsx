@@ -11,9 +11,37 @@ export default function App() {
   const [tasks, setTasks] = useState(initialTasks)
   const [newTask, setNewTask] = useState("")
   const [filter, setFilter] = useState("all")
+  const [search, setSearch] = useState("")
+  const [editingId, setEditingId] = useState(null)
+  const [editTitle, setEditTitle] = useState("")
 
   const completed = tasks.filter(task => task.done).length
   const remaining = tasks.length - completed
+
+  function startEditing(task) {
+    setEditingId(task.id)
+    setEditTitle(task.title)
+  }
+
+  function saveTask() {
+    if (!editTitle.trim()) return
+
+    setTasks(previous =>
+      previous.map(task =>
+        task.id === editingId
+          ? { ...task, title: editTitle.trim() }
+          : task
+      )
+    )
+
+    setEditingId(null)
+    setEditTitle("")
+  }
+
+  function cancelEditing() {
+    setEditingId(null)
+    setEditTitle("")
+  }
 
   function toggleTask(id) {
     // Copy the clicked task and keep the others unchanged.
@@ -37,7 +65,7 @@ function markAllComplete() {
   )
 }
 
-function markAllInComplete() {
+function markAllIncomplete() {
   setTasks(previous =>
     previous.map(task => ({
       ...task,
@@ -74,12 +102,30 @@ function deleteTask(id) {
     }
   }
 
-  const filteredTasks = tasks.filter(task => {
-    if (filter === "completed") return task.done
-    if (filter === "pending") return !task.done
+  function handleEditKeyDown(event) {
+    if (event.repeat || event.nativeEvent.isComposing) return
 
-    return true
-  })
+    if (event.key === "Enter") {
+      saveTask()
+    }
+
+    if (event.key === "Escape") {
+      cancelEditing()
+    }
+  }
+
+  const filteredTasks = tasks.filter(task => {
+  const matchesSearch = task.title
+    .toLowerCase()
+    .includes(search.trim().toLowerCase())
+
+  const matchesFilter =
+    filter === "all" ||
+    (filter === "completed" && task.done) ||
+    (filter === "pending" && !task.done)
+
+  return matchesSearch && matchesFilter
+})
 
   return (
     <main>
@@ -97,6 +143,19 @@ function deleteTask(id) {
       <button onClick={addTask} disabled={!newTask.trim()}>
         Add Task
       </button>
+
+      <input
+        type="text"
+        placeholder="Search tasks..."
+        value={search}
+        onChange={e => setSearch(e.target.value)}
+      />
+      <button
+        onClick={() => setSearch("")}
+        disabled={!search}
+      >
+        Clear Search
+      </button>
       <p role="status">
         {tasks.length === 0 ? "No tasks available" : `${completed} of ${tasks.length} completed`}
       </p>
@@ -104,9 +163,12 @@ function deleteTask(id) {
         <progress aria-label="Completed tasks" value={completed} max={tasks.length} />
       )}
       <div className="filters">
-        <button onClick={() => setFilter("all")}>
-          All
-        </button>
+      <button
+        className={filter === "all" ? "active" : ""}
+        onClick={() => setFilter("all")}
+      >
+        All
+      </button>
 
         <button onClick={() => setFilter("completed")}>
           Completed
@@ -116,15 +178,62 @@ function deleteTask(id) {
           Pending
         </button>
       </div>
+      <p>
+        Showing {filteredTasks.length} of {tasks.length} tasks
+      </p>
+      {tasks.length > 0 && filteredTasks.length === 0 && (
+        <p>No matching tasks found.</p>
+      )}
+
+      
+
       <ul>
         {filteredTasks.map(task => (
           <li key={task.id}>
-            <label>
-              <input type="checkbox" checked={task.done}
-                onChange={() => toggleTask(task.id)} />
-              <span>{task.title}</span>
-            </label>
-            <button className="delete" onClick={() => deleteTask(task.id)}>Delete</button>
+
+            {editingId === task.id ? (
+              <>
+                <input
+                  type="text"
+                  value={editTitle}
+                  onChange={e => setEditTitle(e.target.value)}
+                  onKeyDown={handleEditKeyDown}
+                  autoFocus
+                />
+
+                <button onClick={saveTask} disabled={!editTitle.trim()}>
+                  Save
+                </button>
+
+                <button onClick={cancelEditing}>
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={task.done}
+                    onChange={() => toggleTask(task.id)}
+                  />
+
+                  <span>{task.title}</span>
+                </label>
+
+                <button onClick={() => startEditing(task)}>
+                  Edit
+                </button>
+
+                <button
+                  className="delete"
+                  onClick={() => deleteTask(task.id)}
+                >
+                  Delete
+                </button>
+              </>
+            )}
+
           </li>
         ))}
       </ul>
@@ -135,7 +244,7 @@ function deleteTask(id) {
         {/* <button onClick={() => setTasks(initialTasks)}>Reset Tasks</button> */}
         <button onClick={toggleAllTasks} disabled={!tasks.length}>Toggle All</button>
         <button onClick={markAllComplete} disabled={completed=== tasks.length}>Mark All Complete</button>
-        <button onClick={markAllInComplete} disabled={!completed}>Mark All Incomplete</button>
+        <button onClick={markAllIncomplete} disabled={!completed}>Mark All Incomplete</button>
         <button onClick={clearCompleted} disabled={!completed}>Clear Completed</button>
         <button className="delete" onClick={() => setTasks([])} disabled={!tasks.length}>Delete All</button>
       </div>
