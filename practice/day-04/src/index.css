@@ -15,3 +15,15 @@ li { justify-content: space-between; border-bottom: 1px solid #dedcd2; padding: 
 li button { padding: .25rem .6rem; font-size: .9rem; }
 [role="alert"] { color: #a13012; }
 [role="status"] { background: #edf4e4; padding: 1rem; border-radius: 8px; }
+fieldset { margin: 1.25rem 0; border: 1px solid #d6dbcd; border-radius: 8px; }
+fieldset label { display: inline-flex; align-items: center; gap: .4rem; margin: .35rem .9rem .35rem 0; }
+fieldset input { flex: none; accent-color: #25523f; }
+select, textarea, input[type="number"] {
+  box-sizing: border-box; width: 100%; padding: .65rem; font: inherit;
+  border: 1px solid #909e8a; border-radius: 8px;
+}
+textarea { resize: vertical; }
+#instruction-count { text-align: right; font-size: .9rem; margin-top: 0; }
+button[type="reset"] { background: #e8ede4; color: #263c30; }
+button[type="reset"]:hover { background: #d4dfd0; }
+.preferences-summary { overflow-wrap: anywhere; }

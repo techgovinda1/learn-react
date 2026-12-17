@@ -1,6 +1,16 @@
-import React from "react"
+import React, { useState } from "react"
 
-export default function RecipePreferences({ onSave }) {
+const dietaryOptions = ["Vegetarian", "Vegan", "Gluten-free", "Dairy-free", "Low-carb"]
+const instructionLimit = 200
+
+export default function RecipePreferences({ onSave, onReset }) {
+  const [instructions, setInstructions] = useState("")
+
+  function handleReset() {
+    // The browser resets uncontrolled fields. React owns the textarea.
+    setInstructions("")
+    onReset()
+  }
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -18,7 +28,7 @@ export default function RecipePreferences({ onSave }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} onReset={handleReset} onChange={onReset}>
 
       <h2>Recipe Preferences</h2>
 
@@ -79,32 +89,12 @@ export default function RecipePreferences({ onSave }) {
       <fieldset>
         <legend>Dietary Preferences</legend>
 
-        <label>
-          <input
-            type="checkbox"
-            name="dietary"
-            value="Vegetarian"
-          />
-          Vegetarian
-        </label>
-
-        <label>
-          <input
-            type="checkbox"
-            name="dietary"
-            value="Vegan"
-          />
-          Vegan
-        </label>
-
-        <label>
-          <input
-            type="checkbox"
-            name="dietary"
-            value="Gluten-free"
-          />
-          Gluten-free
-        </label>
+        {dietaryOptions.map(option => (
+          <label key={option}>
+            <input type="checkbox" name="dietary" value={option} />
+            {option}
+          </label>
+        ))}
       </fieldset>
 
       <label htmlFor="cookingTime">
@@ -125,12 +115,18 @@ export default function RecipePreferences({ onSave }) {
         id="instructions"
         name="instructions"
         rows={4}
+        value={instructions}
+        onChange={event => setInstructions(event.target.value)}
+        maxLength={instructionLimit}
+        aria-describedby="instruction-count"
         placeholder="Enter cooking instructions..."
       />
+      <p id="instruction-count">{instructions.length} / {instructionLimit} characters</p>
 
-      <button type="submit">
-        Save Preferences
-      </button>
+      <div className="row">
+        <button type="submit">Save Preferences</button>
+        <button type="reset">Reset Preferences</button>
+      </div>
 
     </form>
   )

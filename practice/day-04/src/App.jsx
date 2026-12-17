@@ -38,6 +38,11 @@ export default function App() {
     setShowRecipe(false)
   }
 
+  function resetPreferences() {
+    setPreferences(null)
+    setShowRecipe(false)
+  }
+
   function addIngredient(ingredient) {
     if (ingredient.length < 3) {
       setError(
@@ -65,13 +70,15 @@ export default function App() {
       previous.filter(item => item !== ingredient)
     )
 
-    setShowRecipe(false)
+    setError("")
+    if (items.length === 3) resetPreferences()
+    else setShowRecipe(false)
   }
 
   function clearAllIngredients() {
     setItems([])
     setError("")
-    setShowRecipe(false)
+    resetPreferences()
   }
 
   return (
@@ -79,12 +86,10 @@ export default function App() {
       <small>Day 04 · Forms and shared state</small>
       <h1>Recipe generator</h1>
       <p>Add three or more ingredients to get a simple meal idea.</p>
-      <p area-live="polite">
-        {remaining === 0
-        ? "Ready to generate a receipe.": `Add ${remaining} more ${
-          remaining === 1 ? 'ingredient' : 'ingredients'
-        }`
-        }
+      <p aria-live="polite">
+        {remaining > 0
+          ? `Add ${remaining} more ${remaining === 1 ? "ingredient" : "ingredients"}.`
+          : preferences ? "Ready to generate a recipe." : "Save your recipe preferences to continue."}
       </p>
       <IngredientForm onAdd={addIngredient} />
       <p role="alert">{error}</p>
@@ -96,15 +101,9 @@ export default function App() {
       </ul>
 
       {items.length >= 3 && (
-        <RecipePreferences onSave={savePreferences} />
+        <RecipePreferences onSave={savePreferences} onReset={resetPreferences} />
       )}
     
-      {remaining === 0 && (
-        <button onClick={() => setShowRecipe(true)}>
-          Suggest a dish
-        </button>
-      )}
-
       {preferences && (
         <section className="preferences-summary">
           <h2>Your Preferences</h2>
@@ -116,8 +115,7 @@ export default function App() {
           <p>Spice Level: {preferences.spice}</p>
 
           <p>
-            Dietary Preferences:
-            {preferences.dietary.join(", ") || " None"}
+            Dietary Preferences: {preferences.dietary.join(", ") || "None"}
           </p>
 
           <p>
@@ -129,7 +127,17 @@ export default function App() {
           </p>
         </section>
       )}
-      {showRecipe && <p role="status">Try a bowl with {items.join(", ")}.</p>}
+      {items.length >= 3 && preferences && (
+        <button onClick={() => setShowRecipe(true)}>Suggest a dish</button>
+      )}
+      {showRecipe && preferences && (
+        <section role="status">
+          <h2>
+            {`${preferences.cuisine} ${preferences.spice} Spice Recipe for ${preferences.servings} ${preferences.servings === 1 ? "Person" : "People"}`}
+          </h2>
+          <p>Try a bowl with {items.join(", ")}.</p>
+        </section>
+      )}
     </main>
   )
 }
