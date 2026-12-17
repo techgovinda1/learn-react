@@ -85,7 +85,7 @@ export default function App() {
       <ul>
         {items.map(item => <li key={item}>{item} <button onClick={() => removeIngredient(item)}>Delete</button></li>)}
       </ul>
-      
+    
       {remaining === 0 && (
         <button onClick={() => setShowRecipe(true)}>
           Suggest a dish
