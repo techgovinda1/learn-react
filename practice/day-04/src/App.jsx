@@ -1,4 +1,5 @@
 import React, { useState } from "react"
+import RecipePreferences from "./components/RecipePreferences"
 
 function IngredientForm({ onAdd }) {
   const [name, setName] = useState("")
@@ -7,8 +8,10 @@ function IngredientForm({ onAdd }) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const ingredient = data.get("ingredient").trim().toLowerCase()
+
     if (onAdd(ingredient)) setName("")
   }
+
 
   return (
     <form onSubmit={submit}>
@@ -28,6 +31,12 @@ export default function App() {
   const [error, setError] = useState("")
   const [showRecipe, setShowRecipe] = useState(false)
   const remaining = Math.max(0, 3 - items.length)
+  const [preferences, setPreferences] = useState(null)
+
+  function savePreferences(data) {
+    setPreferences(data)
+    setShowRecipe(false)
+  }
 
   function addIngredient(ingredient) {
     if (ingredient.length < 3) {
@@ -85,11 +94,40 @@ export default function App() {
       <ul>
         {items.map(item => <li key={item}>{item} <button onClick={() => removeIngredient(item)}>Delete</button></li>)}
       </ul>
+
+      {items.length >= 3 && (
+        <RecipePreferences onSave={savePreferences} />
+      )}
     
       {remaining === 0 && (
         <button onClick={() => setShowRecipe(true)}>
           Suggest a dish
         </button>
+      )}
+
+      {preferences && (
+        <section className="preferences-summary">
+          <h2>Your Preferences</h2>
+
+          <p>Cuisine: {preferences.cuisine}</p>
+
+          <p>Servings: {preferences.servings}</p>
+
+          <p>Spice Level: {preferences.spice}</p>
+
+          <p>
+            Dietary Preferences:
+            {preferences.dietary.join(", ") || " None"}
+          </p>
+
+          <p>
+            Cooking Time: {preferences.cookingTime} minutes
+          </p>
+
+          <p>
+            Instructions: {preferences.instructions || "None"}
+          </p>
+        </section>
       )}
       {showRecipe && <p role="status">Try a bowl with {items.join(", ")}.</p>}
     </main>
