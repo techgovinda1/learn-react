@@ -117,6 +117,12 @@ function deleteTask(id) {
   return matchesSearch && matchesFilter
 })
 
+    const handleDeleteAll = () => {
+        const confirmDelete = window.confirm("Are you sure you want to delete all tasks?");
+        () => setTasks([])
+
+    };
+
   return (
     <main>
       <small>Day 03 · React state</small>
@@ -158,7 +164,7 @@ function deleteTask(id) {
         onCompleteAll={markAllComplete}
         onIncompleteAll={markAllIncomplete}
         onClearCompleted={clearCompleted}
-        onDeleteAll={() => setTasks([])}
+        onDeleteAll={handleDeleteAll}
         total={tasks.length}
         completed={completed}
       />

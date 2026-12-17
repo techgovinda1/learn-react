@@ -44,3 +44,28 @@ button { background: #175944; color: white; padding: .65rem 1rem; border: 0; bor
   background: #d97706;
   color: white;
 }
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-container progress {
+    flex: 1;
+    height: 12px;
+}
+
+.progress-container span {
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 40px;
+}
+
+li.pending-task {
+    background: red;
+}
+
+li.completed-task {
+    background: gray;
+}

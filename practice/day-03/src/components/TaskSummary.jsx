@@ -5,19 +5,28 @@ export default function TaskSummary({
     completed,
     remaining
 }) {
+    const percentage = total > 0
+      ? Math.round((completed / total) * 100)
+      : 0
+
     return (
     <div className="task-summary">
       <p>Total Tasks: {total}</p>
       <p>Completed: {completed}</p>
       <p>Remaining: {remaining}</p>
+      
 
       {total > 0 && (
-        <progress
-          value={completed}
-          max={total}
-          aria-label="Task progress"
-        />
-      )}
+        <div className="progress-container">
+            <progress
+                value={completed}
+                max={total}
+                aria-label="Task progress"
+            />
+
+            <span>{percentage}%</span>
+        </div>
+    )}
 
       {total === 0 && (
         <p>No tasks available.</p>

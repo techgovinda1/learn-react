@@ -14,8 +14,13 @@ export default function TaskItem({
 
 }){
     const isEditing = editingId == task.id
+    const handleDeleteAll = () => {
+        const confirmDelete = window.confirm("Are you sure you want to delete all tasks?");
+        onDelete(task.id);
+
+    };
     return (
-        <li>
+        <li className={task.done ? "completed-task" : "pending-task"}>
         {isEditing ? (
             <>
             <input
@@ -24,6 +29,7 @@ export default function TaskItem({
                 onChange={e => onEditTitle(e.target.value)}
                 onKeyDown={onEditKeyDown}
                 autoFocus
+                
             />
 
             <button
@@ -55,7 +61,7 @@ export default function TaskItem({
 
             <button
                 className="delete"
-                onClick={() => onDelete(task.id)}
+                onClick={handleDeleteAll}
             >
                 Delete
             </button>
