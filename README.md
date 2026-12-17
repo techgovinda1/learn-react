@@ -10,8 +10,8 @@ A seven-day React study plan with JavaScript examples, quick references and stan
 | --- | --- | --- | --- |
 | 1 | [JSX and components](lessons/day-01-react-fundamentals.md) | [ReactFacts and team profiles](practice/day-01/) | Completed |
 | 2 | [Props and dynamic data](lessons/day-02-data-driven-react.md) | [Travel Journal](practice/day-02/) | Completed |
-| 3 | [State and events](lessons/day-03-state-management.md) | [Task Manager](practice/day-03/) | In progress |
-| 4 | [Forms and shared state](lessons/day-04-forms-and-communication.md) | Recipe suggestions | Lesson ready |
+| 3 | [State and events](lessons/day-03-state-management.md) | [Task Manager](practice/day-03/) | Completed |
+| 4 | [Forms and shared state](lessons/day-04-forms-and-communication.md) | [Recipe Generator](practice/day-04/) | In progress |
 | 5 | [Effects, APIs and refs](lessons/day-05-effects-and-api.md) | Meme Generator | Lesson ready |
 | 6 | [Derived state and game logic](lessons/day-06-tenzies.md) | Three Pairs | Lesson ready |
 | 7 | [Complex logic and accessibility](lessons/day-07-assembly-endgame.md) | Word Rescue | Lesson ready |
@@ -50,6 +50,10 @@ Add Pokhara, Mustang and Chitwan to [trips.js](practice/day-02/src/trips.js). Gi
 ### Day 3 · Task Manager
 
 Run the setup commands above using `practice/day-03`. In [App.jsx](practice/day-03/src/App.jsx), trace a checkbox change through toggleTask. Add a remaining count and a button that restores the original three tasks with only the booking form checked.
+
+### Day 4 · Recipe Generator
+
+Use `practice/day-04` for setup. Follow the ingredient from FormData to the parent callback in [App.jsx](practice/day-04/src/App.jsx). Add three ingredients to unlock a local suggestion. Practice removing ingredients and hiding stale suggestions.
 
 ## Reference material
 
