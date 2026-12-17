@@ -119,7 +119,9 @@ function deleteTask(id) {
 
     const handleDeleteAll = () => {
         const confirmDelete = window.confirm("Are you sure you want to delete all tasks?");
-        () => setTasks([])
+        if( confirmDelete ) {
+            setTasks([])
+        }
 
     };
 

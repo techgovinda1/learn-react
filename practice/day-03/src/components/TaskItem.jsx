@@ -14,9 +14,11 @@ export default function TaskItem({
 
 }){
     const isEditing = editingId == task.id
-    const handleDeleteAll = () => {
+    const handleDelete = () => {
         const confirmDelete = window.confirm("Are you sure you want to delete all tasks?");
-        onDelete(task.id);
+        if( confirmDelete ) {
+            onDelete(task.id);
+        }
 
     };
     return (
@@ -61,7 +63,7 @@ export default function TaskItem({
 
             <button
                 className="delete"
-                onClick={handleDeleteAll}
+                onClick={handleDelete}
             >
                 Delete
             </button>
