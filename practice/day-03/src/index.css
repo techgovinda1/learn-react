@@ -63,9 +63,10 @@ button { background: #175944; color: white; padding: .65rem 1rem; border: 0; bor
 }
 
 li.pending-task {
-    background: red;
+    background: #fff3f3;
 }
 
 li.completed-task {
-    background: gray;
+    background: #dbdbdb;
+    opacity: 0.5;
 }

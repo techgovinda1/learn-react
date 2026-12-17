@@ -29,7 +29,7 @@ export default function TaskFilter({
             
             {filters.map((item) => (
                 <button
-                    className={filter == item ? "active":""}
+                    className={filter === item ? "active":""}
                     key={item}
                     onClick={()=> onFilter(item)}
                 >

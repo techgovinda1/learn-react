@@ -13,9 +13,9 @@ export default function TaskItem({
     onEditKeyDown
 
 }){
-    const isEditing = editingId == task.id
+    const isEditing = editingId === task.id
     const handleDelete = () => {
-        const confirmDelete = window.confirm("Are you sure you want to delete all tasks?");
+        const confirmDelete = window.confirm(`Delete "${task.title}"?`);
         if( confirmDelete ) {
             onDelete(task.id);
         }

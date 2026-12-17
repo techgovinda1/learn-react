@@ -74,10 +74,10 @@ function markAllIncomplete() {
 
 function addTask(title) {
   const task = {
-    id: crypto.randomUUID(),
-    title: title,
-    done: false
-  }
+  id: crypto.randomUUID(),
+  title,
+  done: false
+}
 
   setTasks(previous => [...previous, task])
 }
