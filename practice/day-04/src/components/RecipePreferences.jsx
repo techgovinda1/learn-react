@@ -80,18 +80,30 @@ export default function RecipePreferences({ onSave, onReset }) {
         <option value="Italian">Italian</option>
         <option value="Chinese">Chinese</option>
       </select>
+      {errors.cuisine && (
+        <p className="error" role="alert">
+          {errors.cuisine}
+        </p>
+      )}
 
       <label htmlFor="servings">Servings</label>
 
       <input
         type="number"
-        id="servings"
         name="servings"
+        id="servings"
+        defaultValue="2"
         min="1"
         max="20"
-        defaultValue="2"
-        required
+        className={errors.servings ? "input-error" : ""}
+        aria-invalid={Boolean(errors.servings)}
       />
+      
+      {errors.servings && (
+        <p className="error" role="alert">
+          {errors.servings}
+        </p>
+      )}
 
       <fieldset>
         <legend>Spice Level</legend>
@@ -104,6 +116,11 @@ export default function RecipePreferences({ onSave, onReset }) {
           />
           Mild
         </label>
+        {errors.spice && (
+          <p className="error" role="alert">
+            {errors.spice}
+          </p>
+        )}
 
         <label>
           <input

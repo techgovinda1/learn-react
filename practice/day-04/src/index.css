@@ -27,3 +27,14 @@ textarea { resize: vertical; }
 button[type="reset"] { background: #e8ede4; color: #263c30; }
 button[type="reset"]:hover { background: #d4dfd0; }
 .preferences-summary { overflow-wrap: anywhere; }
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.input-error {
+  border: 1px solid #dc2626;
+  background: #fff5f5;
+}
