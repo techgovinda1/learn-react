@@ -1,4 +1,5 @@
 import React, { useState } from "react"
+import FormError from "./FormError"
 
 const dietaryOptions = ["Vegetarian", "Vegan", "Gluten-free", "Dairy-free", "Low-carb"]
 const instructionLimit = 200
@@ -80,11 +81,8 @@ export default function RecipePreferences({ onSave, onReset }) {
         <option value="Italian">Italian</option>
         <option value="Chinese">Chinese</option>
       </select>
-      {errors.cuisine && (
-        <p className="error" role="alert">
-          {errors.cuisine}
-        </p>
-      )}
+
+      <FormError message={errors.cuisine} />
 
       <label htmlFor="servings">Servings</label>
 
@@ -99,11 +97,7 @@ export default function RecipePreferences({ onSave, onReset }) {
         aria-invalid={Boolean(errors.servings)}
       />
       
-      {errors.servings && (
-        <p className="error" role="alert">
-          {errors.servings}
-        </p>
-      )}
+      <FormError message={errors.servings} />
 
       <fieldset>
         <legend>Spice Level</legend>
@@ -178,6 +172,7 @@ export default function RecipePreferences({ onSave, onReset }) {
         placeholder="Enter cooking instructions..."
       />
       <p id="instruction-count">{instructions.length} / {instructionLimit} characters</p>
+      <FormError message={errors.instructions} />
 
       <div className="row">
         <button type="submit">Save Preferences</button>
