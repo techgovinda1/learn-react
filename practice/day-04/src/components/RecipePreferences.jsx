@@ -1,62 +1,59 @@
 import React, { useState } from "react"
 import FormError from "./FormError"
+import validatePreferences, { instructionLimit } from "../utils/validatePreferences"
 
 const dietaryOptions = ["Vegetarian", "Vegan", "Gluten-free", "Dairy-free", "Low-carb"]
-const instructionLimit = 200
 
 export default function RecipePreferences({ onSave, onReset }) {
   const [instructions, setInstructions] = useState("")
   const [errors, setErrors] = useState({})
 
+  const counterClass =
+    instructions.length >= 180
+      ? "danger"
+      : instructions.length >= 150
+        ? "warning"
+        : "normal"
+
   function handleReset() {
     // The browser resets uncontrolled fields. React owns the textarea.
     setInstructions("")
     onReset()
+    setErrors({})
   }
 
-  function validateForm(data) {
-    const validationErrors = {}
 
-    if(!data.cuisine) {
-      validationErrors.cuisine = "please select a cusine."
-    }
-    if (
-      !Number.isInteger(data.servings) ||
-      data.servings < 1 ||
-      data.servings > 20
-    ) {
-      validationErrors.servings =
-        "Servings must be a whole number between 1 and 20."
-    }
-    if (!data.spice) {
-      validationErrors.spice = "Please select a spice level."
-    }
-    if (![15, 30, 60].includes(data.cookingTime)) {
-      validationErrors.cookingTime =
-        "Please select a valid cooking time."
-    }
-    if (data.instructions.length > 200) {
-      validationErrors.instructions =
-        "Maximum 200 characters allowed."
-    }
-
-    return validationErrors
-
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault()
-
-    const formData = new FormData(event.currentTarget)
-
-    const preferences = {
+  function readPreferences(form) {
+    const formData = new FormData(form)
+    return {
       ...Object.fromEntries(formData),
       dietary: formData.getAll("dietary"),
       servings: Number(formData.get("servings")),
       cookingTime: Number(formData.get("cookingTime"))
     }
 
-    const validationErrors = validateForm(preferences)
+  }
+
+  function handleChange(event) {
+    // Invalidate the saved recipe while keeping the current form inputs.
+    onReset()
+    const field = event.target.name
+    if (!errors[field]) return
+
+    const updated = validatePreferences(readPreferences(event.currentTarget))
+    if (!updated[field]) {
+      setErrors(previous => {
+        const next = { ...previous }
+        delete next[field]
+        return next
+      })
+    }
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    const preferences = readPreferences(event.currentTarget)
+    const validationErrors = validatePreferences(preferences)
 
     setErrors(validationErrors)
 
@@ -68,13 +65,13 @@ export default function RecipePreferences({ onSave, onReset }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} onReset={handleReset} onChange={onReset} noValidate>
+    <form onSubmit={handleSubmit} onReset={handleReset} onChange={handleChange} noValidate>
 
       <h2>Recipe Preferences</h2>
 
       <label htmlFor="cuisine">Cuisine</label>
 
-      <select id="cuisine" name="cuisine" required>
+      <select id="cuisine" name="cuisine" required aria-invalid={Boolean(errors.cuisine)}>
         <option value="">Select cuisine</option>
         <option value="Nepali">Nepali</option>
         <option value="Indian">Indian</option>
@@ -93,13 +90,14 @@ export default function RecipePreferences({ onSave, onReset }) {
         defaultValue="2"
         min="1"
         max="20"
+        required
         className={errors.servings ? "input-error" : ""}
         aria-invalid={Boolean(errors.servings)}
       />
       
       <FormError message={errors.servings} />
 
-      <fieldset>
+      <fieldset aria-invalid={Boolean(errors.spice)}>
         <legend>Spice Level</legend>
 
         <label>
@@ -110,11 +108,6 @@ export default function RecipePreferences({ onSave, onReset }) {
           />
           Mild
         </label>
-        {errors.spice && (
-          <p className="error" role="alert">
-            {errors.spice}
-          </p>
-        )}
 
         <label>
           <input
@@ -134,6 +127,7 @@ export default function RecipePreferences({ onSave, onReset }) {
           />
           Hot
         </label>
+        <FormError message={errors.spice} />
       </fieldset>
 
       <fieldset>
@@ -151,11 +145,12 @@ export default function RecipePreferences({ onSave, onReset }) {
         Cooking Time
       </label>
 
-      <select id="cookingTime" name="cookingTime">
+      <select id="cookingTime" name="cookingTime" aria-invalid={Boolean(errors.cookingTime)}>
         <option value="15">15 minutes</option>
         <option value="30">30 minutes</option>
         <option value="60">60 minutes</option>
       </select>
+      <FormError message={errors.cookingTime} />
 
       <label htmlFor="instructions">
         Special Instructions
@@ -170,8 +165,11 @@ export default function RecipePreferences({ onSave, onReset }) {
         maxLength={instructionLimit}
         aria-describedby="instruction-count"
         placeholder="Enter cooking instructions..."
+        aria-invalid={Boolean(errors.instructions)}
       />
-      <p id="instruction-count">{instructions.length} / {instructionLimit} characters</p>
+      <p id="instruction-count" className={counterClass}>
+        {instructions.length} / {instructionLimit} characters
+      </p>
       <FormError message={errors.instructions} />
 
       <div className="row">

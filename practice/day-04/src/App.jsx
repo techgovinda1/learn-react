@@ -4,9 +4,7 @@ import RecipePreferences from "./components/RecipePreferences"
 function IngredientForm({ onAdd }) {
   const [name, setName] = useState("")
 
-  function submit(event) {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
+  function submitAction(data) {
     const ingredient = data.get("ingredient").trim().toLowerCase()
 
     if (onAdd(ingredient)) setName("")
@@ -14,7 +12,7 @@ function IngredientForm({ onAdd }) {
 
 
   return (
-    <form onSubmit={submit}>
+    <form action={submitAction}>
       <label htmlFor="ingredient">Ingredient</label>
       <div className="row">
         <input id="ingredient" name="ingredient" required
@@ -32,14 +30,17 @@ export default function App() {
   const [showRecipe, setShowRecipe] = useState(false)
   const remaining = Math.max(0, 3 - items.length)
   const [preferences, setPreferences] = useState(null)
+  const [success, setSuccess] = useState(false)
 
   function savePreferences(data) {
     setPreferences(data)
+    setSuccess(true)
     setShowRecipe(false)
   }
 
   function resetPreferences() {
     setPreferences(null)
+    setSuccess(false)
     setShowRecipe(false)
   }
 
@@ -104,6 +105,7 @@ export default function App() {
         <RecipePreferences onSave={savePreferences} onReset={resetPreferences} />
       )}
     
+      {success && <p role="status">Recipe preferences saved successfully.</p>}
       {preferences && (
         <section className="preferences-summary">
           <h2>Your Preferences</h2>

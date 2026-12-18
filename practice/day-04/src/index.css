@@ -34,7 +34,11 @@ button[type="reset"]:hover { background: #d4dfd0; }
   margin: 5px 0;
 }
 
-.input-error {
+[aria-invalid="true"] {
   border: 1px solid #dc2626;
   background: #fff5f5;
 }
+
+#instruction-count.normal { color: #216a39; }
+#instruction-count.warning { color: #a74900; }
+#instruction-count.danger { color: #b42318; }
