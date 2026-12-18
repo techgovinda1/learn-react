@@ -5,11 +5,42 @@ const instructionLimit = 200
 
 export default function RecipePreferences({ onSave, onReset }) {
   const [instructions, setInstructions] = useState("")
+  const [errors, setErrors] = useState({})
 
   function handleReset() {
     // The browser resets uncontrolled fields. React owns the textarea.
     setInstructions("")
     onReset()
+  }
+
+  function validateForm(data) {
+    const validationErrors = {}
+
+    if(!data.cuisine) {
+      validationErrors.cuisine = "please select a cusine."
+    }
+    if (
+      !Number.isInteger(data.servings) ||
+      data.servings < 1 ||
+      data.servings > 20
+    ) {
+      validationErrors.servings =
+        "Servings must be a whole number between 1 and 20."
+    }
+    if (!data.spice) {
+      validationErrors.spice = "Please select a spice level."
+    }
+    if (![15, 30, 60].includes(data.cookingTime)) {
+      validationErrors.cookingTime =
+        "Please select a valid cooking time."
+    }
+    if (data.instructions.length > 200) {
+      validationErrors.instructions =
+        "Maximum 200 characters allowed."
+    }
+
+    return validationErrors
+
   }
 
   function handleSubmit(event) {
@@ -24,11 +55,19 @@ export default function RecipePreferences({ onSave, onReset }) {
       cookingTime: Number(formData.get("cookingTime"))
     }
 
+    const validationErrors = validateForm(preferences)
+
+    setErrors(validationErrors)
+
+    if (Object.keys(validationErrors).length > 0) {
+      return
+    }
+
     onSave(preferences)
   }
 
   return (
-    <form onSubmit={handleSubmit} onReset={handleReset} onChange={onReset}>
+    <form onSubmit={handleSubmit} onReset={handleReset} onChange={onReset} noValidate>
 
       <h2>Recipe Preferences</h2>
 
